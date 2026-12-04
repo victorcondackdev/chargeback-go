@@ -1,0 +1,27 @@
+== 1. fraude em compra online sem 3-D Secure: o lojista aceita ==
+11/10  ISSUER   chargeback    -> CHARGEBACK       R$ 300,00  Other fraud — card-absent environment
+13/10  ACQUIRER accept        -> CLOSED
+CB-1 visa 10.4 (FRAUD) CLOSED: cardholder wins
+saldo final: cardholder R$ 300,00 · merchant -R$ 315,00 · network R$ 15,00
+
+== 2. a mesma fraude, mas a compra foi autenticada com 3-D Secure ==
+contestação recusada na abertura: dispute: fraud liability is with the issuer
+responsável pela perda: ISSUER
+
+== 3. "não recebi": o lojista prova a entrega e vai até a arbitragem ==
+evidências sugeridas: proof of delivery or of service rendered; terms and cancellation policy accepted at checkout; communication with the cardholder; refund already issued
+11/10  ISSUER   chargeback    -> CHARGEBACK       R$ 300,00  Merchandise or services not received
+21/10  ACQUIRER represent     -> REPRESENTMENT    R$ 300,00  [comprovante de entrega assinado; rastreio dos Correios]
+31/10  ISSUER   pre-arbitrate -> PRE_ARBITRATION  R$ 300,00  [portador declara que a assinatura não é dele]
+05/11  ACQUIRER decline       -> PRE_ARB_DECLINED R$ 300,00  entrega no endereço de cobrança, documento conferido
+10/11  ISSUER   arbitrate     -> ARBITRATION      R$ 300,00
+30/11  NETWORK  rule          -> CLOSED           R$ 300,00  evidência de entrega suficiente
+CB-3 visa 13.1 (CONSUMER_DISPUTE) CLOSED: merchant wins
+saldo final: merchant -R$ 15,00 · issuer -R$ 500,00 · network R$ 515,00
+
+== 4. valor incorreto: o lojista contesta só a parte devida e o emissor não responde ==
+11/10  ISSUER   chargeback    -> CHARGEBACK       R$ 300,00  Incorrect amount
+16/10  ACQUIRER represent     -> REPRESENTMENT    R$ 180,00  [comanda com o valor correto de R$ 180,00]
+15/11  ISSUER   lapse         -> CLOSED            no action by the deadline
+CB-4 visa 12.5 (PROCESSING_ERROR) CLOSED: merchant wins
+saldo final: cardholder R$ 120,00 · merchant -R$ 135,00 · network R$ 15,00
